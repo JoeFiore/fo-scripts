@@ -56,11 +56,10 @@ public class A4 {
         foreach (long r in refs) {
             long o = tb[0] + (r - tb[2]);
             long lim = o + 0x400;
-            for (long p = o; p < lim && p + 8 < data.Length; p++) {
+            for (long p = o; p < lim && p + 12 < data.Length; p++) {
                 if (data[p] == 0x48 && data[p+1] == 0x8D && (data[p+7] == 0xE8 || data[p+7] == 0xE9)) {
-                    int rel = BitConverter.ToInt32(data, p+8);
-                    long target = r + (p - o) + 12 + rel;
-                    if (prologues.Count < 40) { long fs = FuncStart(data, tb[0] + (target - tb[2])); prologues.Add(target); if (target < 0) break; }
+                    int rel = BitConverter.ToInt32(data, (int)(p+8));
+                    long target = r + (p - o) + 5 + rel;
                     if (counts.ContainsKey(target)) counts[target]++; else counts[target] = 1;
                     break;
                 }
