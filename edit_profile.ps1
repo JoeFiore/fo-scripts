@@ -74,7 +74,7 @@ else {
   $e = $e2
 
   $r2 = $null
-  for ($i2 = 0; $i2 -lt $e.Count; $i2++) { if ($e[$i2] -like '*ResolveAnchoredFallbacks(const class FSignatureScanner*') { $r2 = $i2; break } }
+  for ($i2 = 0; $i2 -lt $e.Count; $i2++) { if ($e[$i2] -like '*ResolveAnchoredFallbacks(const FSignatureScanner*') { $r2 = $i2; break } }
   if ($null -eq $r2) { Fail 'ResolveAnchoredFallbacks def missing' }
   $ret = $null
   for ($i2 = $r2; $i2 -ge 0; $i2--) { if ($e[$i2].Trim() -eq 'return true;') { $ret = $i2; break } }
